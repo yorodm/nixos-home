@@ -60,7 +60,6 @@ in {
     emacs-all-the-icons-fonts
     clinfo
     kubectl
-    k3d
     nixd
     nil
     wl-clipboard

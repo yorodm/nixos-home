@@ -24,6 +24,14 @@
     '';
   };
 
+  services.k3s = {
+    enable = true;
+    role = "server";
+    extraFlags = toString [
+        "--tls-san" "192.168.1.170"
+      ];
+  };
+
   services.hister = {
     enable = true;
     dataDir = "/var/lib/hister";

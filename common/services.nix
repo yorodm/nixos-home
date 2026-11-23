@@ -32,6 +32,7 @@
   virtualisation.docker.enable = true;
   virtualisation.docker.package = pkgs.docker_29;
 
+
   # Enable various system services
   services.udisks2.enable = true;
   services.openssh.enable = true;
