@@ -32,20 +32,19 @@
     ];
     firewall.allowedTCPPorts = [
       22
-      6443 # k3d
-      8081 # k3d
-      8083 # k3d
-      5000
-      4433
-    ];
-    firewall.allowedTCPPortRanges = [
-      {
-        from = 30000;
-        to = 30050;
-      }
+      6443 # k3s
+      30932 # k3s headlamp
+      4433 #  hister
+      8443 # incus esto lleva correr sudo incus config set core.https_address=192.168.1.170:8443
+      # sudo incus config trust add shiralad
+      # en macos con el incus de homebrew incus remote add machine-spirit <TOKEN>
+
     ];
     firewall.enable = true;
-    firewall.trustedInterfaces = [ "tailscale0" ];
+    firewall.trustedInterfaces = [
+      "tailscale0"
+      "incusbr0" # DHCP/DNS and forwarded traffic from Incus instances
+    ];
     networkmanager = {
       insertNameservers = [
         "127.0.0.1"
@@ -55,6 +54,57 @@
       dns = "none";
       wifi.backend = "iwd";
     };
+  };
+
+  # Enable virtualization
+  virtualisation.incus.enable = true;
+  networking.nftables.enable = true; # required by the Incus module
+  virtualisation.incus.preseed = {
+    config."core.https_address" = "192.168.1.170:8443";
+    networks = [
+      {
+        # Incus-managed bridge: incus runs dnsmasq on it and hands out DHCP
+        # leases to instances in 10.0.100.0/24, NATing them out via br0.
+        name = "incusbr0";
+        type = "bridge";
+        config = {
+          "ipv4.address" = "10.0.100.1/24";
+          "ipv4.nat" = "true";
+          "ipv6.address" = "none";
+        };
+      }
+    ];
+
+    profiles = [
+      {
+        devices = {
+          eth0 = {
+            name = "eth0";
+            network = "incusbr0";
+            type = "nic";
+          };
+
+          root = {
+            path = "/";
+            pool = "default";
+            size = "35GiB";
+            type = "disk";
+          };
+        };
+
+        name = "default";
+      }
+    ];
+
+    storage_pools = [
+      {
+        config = {
+          source = "/var/lib/incus/storage-pools/default";
+        };
+        driver = "dir";
+        name = "default";
+      }
+    ];
   };
 
   systemd.services.NetworkManager-wait-online.enable = false;
@@ -88,6 +138,7 @@
       "audio"
       "root"
       "docker"
+      "incus-admin"
     ]; # Enable ‘sudo’ for the user.
   };
 
@@ -97,7 +148,7 @@
   # $ nix search wget
   environment.systemPackages = with pkgs; [
     vim # Do not forget to add an editor to edit configuration.nix! The Nano editor is also installed by default.
-    xorg.xf86videoamdgpu
+    xf86-video-amdgpu
     wireguard-tools
     wget
     git

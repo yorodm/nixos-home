@@ -26,7 +26,7 @@ in {
     telegram-desktop
     brightnessctl
     xsct
-    xorg.xhost
+    xhost
     transmission_4-gtk
     brave
     gcc
@@ -48,12 +48,14 @@ in {
     aria2
     imagemagick
     # DEVELOPMENT
-    nixfmt-rfc-style
+    nixfmt
     default-python
     bat
     fd
     yazi
     devpod
+    just
+    kubernetes-helm
     # DEFAULT
     pavucontrol
     # Fonts

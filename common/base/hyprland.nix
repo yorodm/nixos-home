@@ -7,6 +7,8 @@ in
 {
   wayland.windowManager.hyprland = {
     enable = true;
+    # Keep the legacy hyprlang configuration format (this config uses it)
+    configType = "hyprlang";
     systemd.enable = true;
     systemd.variables = ["--all"];
     xwayland.enable = true;

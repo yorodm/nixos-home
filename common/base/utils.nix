@@ -47,6 +47,8 @@ in
     };
     userDirs = {
       enable = true;
+      # Keep legacy behavior of exporting user dirs as session variables
+      setSessionVariables = true;
       desktop = "${config.home.homeDirectory}/desktop";
       documents = "${config.home.homeDirectory}/docs";
       download = "${config.home.homeDirectory}/dl";

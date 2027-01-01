@@ -9,7 +9,7 @@
     settings = {
       default_session = {
         # Use tuigreet for a simple TUI greeter that can start Hyprland
-        command = "${pkgs.greetd.tuigreet}/bin/tuigreet --time --cmd Hyprland";
+        command = "${pkgs.tuigreet}/bin/tuigreet --time --cmd Hyprland";
         user = "greeter";
       };
     };

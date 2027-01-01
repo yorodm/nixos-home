@@ -70,6 +70,8 @@
     # Utils
     firefox = {
       enable = true;
+      # Keep the legacy profile location at ~/.mozilla/firefox
+      configPath = ".mozilla/firefox";
     };
     mpv = {
       enable = true;
